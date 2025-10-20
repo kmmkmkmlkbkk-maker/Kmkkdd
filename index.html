@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بطاقة تواصل زياد - الإصدار المتجاوب</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تضمين مكتبة أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMD/CDY/T6Jz52W4jRzI5y+9s8yJ7gD1VvKj9b3Wk1w2qF5j2+0uL/2+0uL/2+0uL/" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* تعريف خط Cairo لدعم اللغة العربية */
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap');
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #000; 
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            overflow: hidden; 
+        }
+        
+        /* ------------------------------------- */
+        /* خلفية الفيديو الثابتة */
+        /* ------------------------------------- */
+        #video-background {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -100;
+            object-fit: cover;
+            filter: brightness(0.7) blur(1px); 
+        }
+
+        /* ------------------------------------- */
+        /* المربع العائم (القيم النهائية المتجاوبة) */
+        /* ------------------------------------- */
+        #floating-box {
+            /* 1. التموضع النسبي (بدلاً من 12px و 278px الثابتة) */
+            position: absolute; 
+            left: 1.5vw; /* حوالي 1.5% من عرض الشاشة */
+            top: 35vh;  /* حوالي 35% من ارتفاع الشاشة */
+            
+            /* 2. الأبعاد المتجاوبة (لضمان التناسب على الشاشات المختلفة) */
+            width: 25vw; /* عرضه سيكون 25% من عرض الشاشة */
+            max-width: 280px; /* لن يزيد عرضه عن 280 بكسل على الشاشات الكبيرة */
+            min-width: 220px; /* لن يقل عرضه عن 220 بكسل على الشاشات الصغيرة */
+            height: auto; /* الارتفاع يتحدد تلقائياً حسب المحتوى */
+            min-height: 400px;
+            
+            /* 3. الإعدادات الجمالية التي اخترتها */
+            opacity: 0.80;
+            border-radius: 20px;
+            transform: scale(1.00); 
+
+            /* نمط الهولوجرام/الزجاج المستقبلي */
+            background: rgba(135, 206, 250, 0.15);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(135, 206, 250, 0.3);
+            box-shadow: 
+                0 0 20px rgba(135, 206, 250, 0.8), 
+                0 0 50px rgba(77, 240, 212, 1.0);
+            
+            /* تنسيق المحتوى */
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            flex-direction: column;
+            padding: 1.5rem;
+            color: #ffffff;
+            text-shadow: 0 0 8px #065f46;
+            text-align: center;
+            cursor: default; 
+        }
+        
+        /* تنسيق أيقونات التواصل */
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem; 
+        }
+
+        .social-icon {
+            font-size: 1.75rem; 
+            color: #ffffff;
+            transition: color 0.2s ease, transform 0.2s ease;
+            text-shadow: 0 0 10px rgba(77, 240, 212, 1.0);
+            border-radius: 50%;
+            padding: 0.75rem; 
+        }
+
+        .social-icon:hover {
+            color: #4df0d4; 
+            transform: scale(1.2);
+            box-shadow: 0 0 10px rgba(77, 240, 212, 0.8);
+        }
+
+        /* تنسيق خاص لكل أيقونة للخلفية */
+        .whatsapp { background: rgba(37, 211, 102, 0.2); }
+        .facebook { background: rgba(24, 119, 242, 0.2); }
+        .snapchat { background: rgba(255, 252, 0, 0.2); }
+        .tiktok { background: rgba(0, 0, 0, 0.3); }
+
+        /* تعديل خاص للهواتف المحمولة لضمان التمركز الأفقي */
+        @media (max-width: 600px) {
+            #floating-box {
+                /* على الشاشات الصغيرة، نفضل أن يكون المربع متمركزاً في الوسط لسهولة القراءة */
+                left: 50%; 
+                transform: translateX(-50%) scale(1.0); /* تزحيف لمنتصف الشاشة */
+                top: 10vh; /* يبقى في الأعلى قليلاً */
+                width: 90%; /* يأخذ 90% من عرض الشاشة */
+                min-height: 400px;
+            }
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <video autoplay muted loop id="video-background">
+        <source src="https://f.top4top.io/m_3580145g70.mp4" type="video/mp4">
+        متصفحك لا يدعم عنصر الفيديو.
+    </video>
+
+    <div id="floating-box">
+        <h1 class="text-3xl font-extrabold mb-2 text-white border-b border-cyan-400 pb-2 w-full">زياد</h1>
+        <p class="text-base mb-6 opacity-80">بطاقة التواصل الرقمية الخاصة بك</p>
+        
+        <div class="text-sm my-3 border-t border-b border-cyan-600/50 py-2 w-full">
+            <p>مرحباً بك! يمكنك التواصل معي عبر المنصات التالية:</p>
+            <p class="mt-1 text-cyan-300 font-semibold">ملاحظة: الرقم يبدأ بـ 077</p>
+        </div>
+
+        <div class="social-grid">
+            <a href="https://wa.me/009647708754820" target="_blank" class="social-icon whatsapp flex items-center justify-center rounded-lg">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            
+            <a href="https://www.facebook.com/share/16cTvbohtK/?mibextid=wwXIfr" target="_blank" class="social-icon facebook flex items-center justify-center rounded-lg">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            
+            <a href="https://www.snapchat.com/add/abalgbore" target="_blank" class="social-icon snapchat flex items-center justify-center rounded-lg" style="color:#000;">
+                <i class="fab fa-snapchat-ghost"></i>
+            </a>
+
+            <a href="https://www.tiktok.com/@zvb4?t=ZS-90d43EvsQul&r=1" target="_blank" class="social-icon tiktok flex items-center justify-center rounded-lg">
+                <i class="fab fa-tiktok"></i>
+            </a>
+        </div>
+
+        <div class="mt-auto pt-4 text-xs opacity-50 w-full border-t border-cyan-600/50">
+            تم تصميم البطاقة بشكل مثالي ومتجاوب مع جميع الأجهزة.
+        </div>
+    </div>
+
+</body>
+</html>
+
